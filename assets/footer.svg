@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="180" viewBox="0 0 1200 180" fill="none">
+<defs><clipPath id="ftclip"><rect width="1200" height="180" rx="16"/></clipPath><radialGradient id="ftg" cx=".5" cy=".5" r=".5"><stop stop-color="#FFD98A" stop-opacity=".42"/><stop offset=".4" stop-color="#E9A23B" stop-opacity=".14"/><stop offset="1" stop-color="#E9A23B" stop-opacity="0"/></radialGradient><linearGradient id="ftrim" x1="-300" x2="1500" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset=".3" stop-color="#E9A23B" stop-opacity="0"/><stop offset=".5" stop-color="#FFF1CF"/><stop offset=".7" stop-color="#E9A23B" stop-opacity="0"/></linearGradient></defs>
+<g clip-path="url(#ftclip)">
+  <rect width="1200" height="180" fill="#040405"/>
+  <ellipse cx="600" cy="112" rx="420" ry="90" fill="url(#ftg)"/><circle cx="600" cy="1012" r="900" fill="#0A0A0B"/><circle cx="600" cy="1012" r="900" stroke="url(#ftrim)" stroke-width="1.2"/>
+</g>
+<text x="600" y="62" text-anchor="middle" font-family="'Inter','SF Pro Display','Segoe UI Variable Display','Segoe UI',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#F4F4F6">Building from Surat, for India</text>
+<text x="600" y="88" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace" font-size="12" fill="#6B6862">regnum.co.in</text>
+</svg>
