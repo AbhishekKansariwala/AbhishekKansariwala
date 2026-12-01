@@ -1,0 +1,24 @@
+name: assets in sync
+
+on:
+  push:
+    paths: ["scripts/**", "assets/**"]
+  pull_request:
+    paths: ["scripts/**", "assets/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild assets
+        run: python scripts/build.py
+      - name: Fail if the committed SVGs differ from the scripts
+        run: git diff --exit-code -- assets/

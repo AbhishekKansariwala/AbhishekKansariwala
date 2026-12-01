@@ -9,18 +9,14 @@ FPS = float(sys.argv[2]) if len(sys.argv) > 2 else 20
 DUR = float(__import__("os").environ.get("DUR", 12))
 W, H, HEAD = 1200, 480, 64
 
-HEROES = {
-    "horizon": ("hero.svg", "Dark cinematic"),
-    "code": ("hero-code.svg", "Option 1 · Animated code editor"),
-    "figma": ("hero-figma.svg", "Option 2 · Figma canvas"),
-}
+HEROES = {"horizon": ("hero.svg", "Hero")}
 
 
 def page(svg_text, label):
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{{margin:0;background:#0D1117;}}
 h1{{margin:0;height:{HEAD}px;line-height:{HEAD}px;padding-left:28px;font:600 22px 'Segoe UI',sans-serif;color:#E6EDF3}}
-h1 span{{color:#34D399}}
+h1 span{{color:#C9A35B}}
 </style></head><body><h1><span>●</span> {label}</h1>{svg_text}
 <script>
 const s=document.querySelector('svg');s.pauseAnimations();

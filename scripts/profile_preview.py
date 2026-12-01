@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 A = ROOT / "assets"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-FPS, DUR, VW, VH = 24, 15.0, 1280, 800
+FPS, DUR, VW, VH = 24, 18.0, 1280, 800
 PH = 4000
 
 
@@ -70,8 +70,12 @@ table{{border-collapse:collapse;width:100%}} td{{border:1px solid #30363d;paddin
   <p class="center" style="margin-top:16px"><a>regnum.co.in</a></p><br>
   <h3>About</h3>
   <p>I'm a founder and product engineer from Surat. I design interfaces in Figma and build them end to end, with Angular on the front and .NET and SQL behind it, for Regnum: a group working across mutual funds, insurance broking, housing finance and RTA services.</p>
-  <p>Right now I'm building <b>Regnum Digital</b>, one app for mutual funds, insurance, PMS, AIFs, bonds and FDs, made for investors aged 18 to 28.</p><br>
-  <h3>Work</h3>
+  <p>Right now I'm building <b>Regnum Digital</b>, one app for mutual funds, insurance, PMS, AIFs, bonds and FDs, made for investors aged 18 to 28.</p>
+  <p>In the open, I build self-hosted tools for Indian markets, money and everyday dev work. Each one runs on your own machine, carries a Hindi name and ships dark, in black and gold.</p><br>
+  <h3>Open source</h3>{svg("oss-sarthi.svg")}<div style="height:16px"></div>
+  <table><tr>{card("oss-sauda.svg")}{card("oss-nazar.svg")}</tr><tr>{card("oss-kosh.svg")}{card("oss-samvad.svg")}</tr>
+         <tr>{card("oss-prahari.svg")}{card("oss-rekha.svg")}</tr></table><br>
+  <h3>Products at Regnum</h3>
   <table><tr>{card("card-regnum-digital.svg")}{card("card-irecord.svg")}</tr>
          <tr>{card("card-sip-platform.svg")}{card("card-market-pulse.svg")}</tr></table><br>
   <h3>Stack</h3>{svg("stack.svg")}<br>
@@ -90,7 +94,7 @@ def ease(x):
 
 
 def scroll_at(t):
-    a, b = 3.0, 12.0  # hold on the hero, then scroll down, hold at the bottom
+    a, b = 3.0, 15.0  # hold on the hero, then scroll down, hold at the bottom
     if t <= a:
         return 0.0
     if t >= b:
@@ -127,7 +131,7 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(8) as ex:
         print(sum(ex.map(shot, jobs)), "/", n, "frames")
     M = PH - VH
-    u = "clip((t-3)/9\,0\,1)"
+    u = r"clip((t-3)/12\,0\,1)"
     y = f"{M}*{u}*{u}*(3-2*{u})"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(work / "f%04d.png"),
                     "-vf", f"crop={VW}:{VH}:0:'{y}'", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18",
