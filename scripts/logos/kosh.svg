@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="512" height="512">
   <defs>
     <linearGradient id="kosh-gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFD98A"/>
-      <stop offset="0.55" stop-color="#E9A23B"/>
-      <stop offset="1" stop-color="#B8741F"/>
+      <stop offset="0" stop-color="#81B3F5"/>
+      <stop offset="0.55" stop-color="#2E7EE8"/>
+      <stop offset="1" stop-color="#1D5CAF"/>
     </linearGradient>
   </defs>
   <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#kosh-gold)"/>

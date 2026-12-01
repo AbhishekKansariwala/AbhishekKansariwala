@@ -1,6 +1,6 @@
-"""Black + gold section art for the profile README: project cards, stack panel, footer.
+"""Black + sapphire section art for the profile README: project cards, stack panel, footer.
 
-Every element carries the hero's signature: a small horizon arc whose gold rim light drifts slowly.
+Every element carries the hero's signature: a small horizon arc whose rim light drifts slowly.
 IDs are prefixed per file so the SVGs can also be inlined together in a preview page.
 """
 from pathlib import Path
@@ -9,7 +9,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 SANS = "'Inter','SF Pro Display','Segoe UI Variable Display','Segoe UI',-apple-system,'Helvetica Neue',Arial,sans-serif"
 MONO = "'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace"
 DEVA = "'Inter','Segoe UI','Nirmala UI','Kohinoor Devanagari','Noto Sans Devanagari',-apple-system,sans-serif"
-GOLD = "#C9A35B"
+ACCENT = "#5083C5"
 BG, LINE, T1, T2, T3 = "#0A0A0B", "#1E1D1B", "#F4F4F6", "#9A9AA3", "#6B6862"
 
 CARDS = [
@@ -101,13 +101,13 @@ def drift(values, dur, begin):
 def horizon_defs(p, cx, cy, r, glow_rx, glow_ry, dur=9, begin=0):
     # the rim hotspot glides along the arc, same motion language as the hero
     stops = []
-    for off, col, op in ((-.2, "#E9A23B", 0), (0, "#FFF1CF", 1), (.2, "#E9A23B", 0)):
+    for off, col, op in ((-.2, "#2E7EE8", 0), (0, "#BDD7FA", 1), (.2, "#2E7EE8", 0)):
         vals = [round(.5 + off + d, 3) for d in (-.12, .12, -.12)]
         stops.append(f'<stop offset="{vals[0]}" stop-color="{col}" stop-opacity="{op}">'
                      f'<animate attributeName="offset" {drift(vals, dur, begin)}/></stop>')
     return (f'<radialGradient id="{p}g" cx=".5" cy=".5" r=".5">'
-            '<stop stop-color="#FFD98A" stop-opacity=".42"/><stop offset=".4" stop-color="#E9A23B" stop-opacity=".14"/>'
-            '<stop offset="1" stop-color="#E9A23B" stop-opacity="0"/></radialGradient>'
+            '<stop stop-color="#81B3F5" stop-opacity=".42"/><stop offset=".4" stop-color="#2E7EE8" stop-opacity=".14"/>'
+            '<stop offset="1" stop-color="#2E7EE8" stop-opacity="0"/></radialGradient>'
             f'<linearGradient id="{p}rim" x1="{cx - r}" x2="{cx + r}" y1="0" y2="0" gradientUnits="userSpaceOnUse">'
             f'{"".join(stops)}</linearGradient>')
 
@@ -129,7 +129,7 @@ def card(i, c, p=None, w=440):
     has = (LOGOS / f"{c['slug']}.svg").exists()
     mark = logo(c["slug"], p, 28, 30, 56) if has else ""
     tx, ky = (100, 52) if has else (28, 44)
-    quote = (f'<text x="{w - 28}" y="196" text-anchor="end" font-family="{MONO}" font-size="13" fill="{GOLD}">'
+    quote = (f'<text x="{w - 28}" y="196" text-anchor="end" font-family="{MONO}" font-size="13" fill="{ACCENT}">'
              f'{esc(c["quote"])}</text>') if c.get("quote") else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="220" viewBox="0 0 {w} 220" fill="none">
 <defs><clipPath id="{p}clip"><rect width="{w}" height="220" rx="16"/></clipPath>{horizon_defs(p, cx, cy, r, 150, 70, 9, -2.25 * i)}</defs>
@@ -161,7 +161,7 @@ def stack():
         rows = "".join(f'<text x="{x}" y="{96 + k * 30}" font-family="{SANS}" font-size="16" fill="{T1}">{esc(it)}</text>'
                        for k, it in enumerate(items))
         sep = f'<path d="M{x - 24} 40V196" stroke="{LINE}"/>' if i else ""
-        cols.append(f'{sep}<text x="{x}" y="56" font-family="{MONO}" font-size="12" fill="#C9A35B">{esc(head)}</text>{rows}')
+        cols.append(f'{sep}<text x="{x}" y="56" font-family="{MONO}" font-size="12" fill="#5083C5">{esc(head)}</text>{rows}')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="236" viewBox="0 0 1200 236" fill="none">
 <rect x=".5" y=".5" width="1199" height="235" rx="15.5" fill="{BG}" stroke="{LINE}"/>
 {"".join(cols)}

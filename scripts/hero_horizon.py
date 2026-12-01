@@ -1,4 +1,4 @@
-"""Hero: dark, cinematic. A planet horizon with warm dawn light gliding along its rim.
+"""Hero: dark, cinematic. A planet horizon with sapphire light rising behind its rim.
 
 SMIL only, so the preview renderer can scrub it frame by frame.
 """
@@ -43,18 +43,18 @@ def build():
     stops = []
     for off, op in ((-.30, 0), (-.12, .35), (0, 1), (.12, .35), (.30, 0)):
         anim = loop("offset", [(t, round(min(max(v + off, 0), 1), 4)) for t, v in sweep])
-        stops.append(f'<stop offset="0" stop-color="#FFF4E0" stop-opacity="{op}">{anim}</stop>')
+        stops.append(f'<stop offset="0" stop-color="#CCE0FB" stop-opacity="{op}">{anim}</stop>')
     d.append(f'<linearGradient id="rim" x1="0" x2="1200" y1="0" y2="0" gradientUnits="userSpaceOnUse">{"".join(stops)}</linearGradient>')
     # atmosphere above the rim
     d.append('<radialGradient id="atmo" cx=".5" cy=".5" r=".5">'
-             '<stop stop-color="#FFD9A0" stop-opacity=".34"/><stop offset=".4" stop-color="#E9A45E" stop-opacity=".12"/>'
-             '<stop offset="1" stop-color="#E9A45E" stop-opacity="0"/></radialGradient>')
+             '<stop stop-color="#94BFF6" stop-opacity=".34"/><stop offset=".4" stop-color="#5091E7" stop-opacity=".12"/>'
+             '<stop offset="1" stop-color="#5091E7" stop-opacity="0"/></radialGradient>')
     d.append('<radialGradient id="core" cx=".5" cy=".5" r=".5">'
-             '<stop stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".35" stop-color="#FFE9C8" stop-opacity=".55"/>'
-             '<stop offset="1" stop-color="#FFE9C8" stop-opacity="0"/></radialGradient>')
+             '<stop stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".35" stop-color="#B7D4F9" stop-opacity=".55"/>'
+             '<stop offset="1" stop-color="#B7D4F9" stop-opacity="0"/></radialGradient>')
     # planet body: faint lit edge fading into black
     d.append(f'<radialGradient id="body" cx="{CX}" cy="{CY}" r="{R}" gradientUnits="userSpaceOnUse">'
-             '<stop offset=".93" stop-color="#050507"/><stop offset=".992" stop-color="#14110E"/><stop offset="1" stop-color="#2A2219"/></radialGradient>')
+             '<stop offset=".93" stop-color="#050507"/><stop offset=".992" stop-color="#0D1013"/><stop offset="1" stop-color="#181F28"/></radialGradient>')
     d.append('<filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>')
     d.append('<filter id="sun" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="16"/></filter>')
     d.append('<filter id="wide" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="26"/></filter>')
@@ -77,23 +77,23 @@ def build():
             ph = rnd.uniform(0, T)
             lo = round(op * .25, 3)
             tw = loop("opacity", [(0, op), (T / 2, lo), (T, op)])
-        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#FFF8EE" opacity="{op:.2f}">{tw}</circle>')
+        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#D8E8FC" opacity="{op:.2f}">{tw}</circle>')
 
     # gold light BEHIND the planet, rising vertically; the planet is drawn after and hides its base
     d.append('<radialGradient id="gold" cx=".5" cy=".5" r=".5">'
-             '<stop stop-color="#FFD98A" stop-opacity=".55"/><stop offset=".35" stop-color="#E9A23B" stop-opacity=".22"/>'
-             '<stop offset=".7" stop-color="#B8741F" stop-opacity=".06"/><stop offset="1" stop-color="#B8741F" stop-opacity="0"/></radialGradient>')
+             '<stop stop-color="#81B3F5" stop-opacity=".55"/><stop offset=".35" stop-color="#2E7EE8" stop-opacity=".22"/>'
+             '<stop offset=".7" stop-color="#1D5CAF" stop-opacity=".06"/><stop offset="1" stop-color="#1D5CAF" stop-opacity="0"/></radialGradient>')
     d.append('<linearGradient id="goldRim" x1="0" x2="1200" y1="0" y2="0" gradientUnits="userSpaceOnUse">'
-             '<stop offset=".18" stop-color="#E9A23B" stop-opacity="0"/><stop offset=".40" stop-color="#F3C063" stop-opacity=".55"/>'
-             '<stop offset=".5" stop-color="#FFF1CF"/><stop offset=".60" stop-color="#F3C063" stop-opacity=".55"/>'
-             '<stop offset=".82" stop-color="#E9A23B" stop-opacity="0"/></linearGradient>')
+             '<stop offset=".18" stop-color="#2E7EE8" stop-opacity="0"/><stop offset=".40" stop-color="#5498F1" stop-opacity=".55"/>'
+             '<stop offset=".5" stop-color="#BDD7FA"/><stop offset=".60" stop-color="#5498F1" stop-opacity=".55"/>'
+             '<stop offset=".82" stop-color="#2E7EE8" stop-opacity="0"/></linearGradient>')
     d.append(f'<mask id="outside"><rect width="1200" height="480" fill="#fff"/><circle cx="{CX}" cy="{CY}" r="{R}" fill="#000"/></mask>')
     breathe = lambda lo, hi: loop("opacity", [(0, lo), (T / 2, hi), (T, lo)])
     rise = lambda a, b: loop("ry", [(0, a), (T / 2, b), (T, a)])
     # light rays fanning up from behind the planet, slowly swinging
     d.append('<linearGradient id="ray" x1="0" y1="382" x2="0" y2="40" gradientUnits="userSpaceOnUse">'
-             '<stop stop-color="#FFE3A3" stop-opacity=".55"/><stop offset=".5" stop-color="#E9A23B" stop-opacity=".12"/>'
-             '<stop offset="1" stop-color="#E9A23B" stop-opacity="0"/></linearGradient>')
+             '<stop stop-color="#97C0F7" stop-opacity=".55"/><stop offset=".5" stop-color="#2E7EE8" stop-opacity=".12"/>'
+             '<stop offset="1" stop-color="#2E7EE8" stop-opacity="0"/></linearGradient>')
     d.append('<filter id="rayblur" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>')
     rays = []
     for k, (ang, w, op) in enumerate([(-58, 10, .5), (-40, 16, .7), (-24, 9, .55), (-10, 20, .9), (0, 12, 1),
@@ -107,10 +107,10 @@ def build():
 
     # the gold column: clearly rises and falls
     s.append(f'<ellipse cx="600" cy="380" rx="300" ry="330" fill="url(#gold)">{breathe(.45, 1)}{rise(200, 400)}</ellipse>')
-    s.append(f'<ellipse cx="600" cy="380" rx="90" ry="250" fill="#FFD98A" opacity=".22" filter="url(#wide)">{breathe(.08, .4)}{rise(120, 320)}</ellipse>')
-    s.append(f'<ellipse cx="600" cy="384" rx="360" ry="60" fill="#F3B44E" opacity=".45" filter="url(#wide)">{breathe(.25, .7)}</ellipse>')
+    s.append(f'<ellipse cx="600" cy="380" rx="90" ry="250" fill="#81B3F5" opacity=".22" filter="url(#wide)">{breathe(.08, .4)}{rise(120, 320)}</ellipse>')
+    s.append(f'<ellipse cx="600" cy="384" rx="360" ry="60" fill="#418DF0" opacity=".45" filter="url(#wide)">{breathe(.25, .7)}</ellipse>')
     # the sun itself peeking over the rim
-    s.append(f'<ellipse cx="600" rx="110" ry="26" fill="#FFF4D6" filter="url(#sun)" cy="398">'
+    s.append(f'<ellipse cx="600" rx="110" ry="26" fill="#C3DBFA" filter="url(#sun)" cy="398">'
              f'{loop("cy", [(0, 404), (T / 2, 390), (T, 404)])}{breathe(.5, 1)}</ellipse>')
 
     # planet in front: solid black, with a gold rim line and a halo that only spills outward

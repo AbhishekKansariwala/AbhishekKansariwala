@@ -14,7 +14,7 @@ I'm a founder and product engineer from Surat. I design interfaces in Figma and 
 
 Right now I'm building **Regnum Digital**, one app for mutual funds, insurance, PMS, AIFs, bonds and FDs, made for investors aged 18 to 28.
 
-In the open, I build self-hosted tools for Indian markets, money and everyday dev work. Each one runs on your own machine, carries a Hindi name and ships dark, in black and gold.
+In the open, I build self-hosted tools for Indian markets, money and everyday dev work. Each one runs on your own machine, carries a Hindi name and ships with a dark theme by default.
 
 <br/>
 
