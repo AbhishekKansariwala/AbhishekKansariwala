@@ -64,6 +64,26 @@ OSS = [
          stack="TypeScript · on Excalidraw · MIT"),
 ]
 
+LOGOS = Path(__file__).resolve().parent / "logos"  # marks copied from each repo
+
+
+def logo(slug, p, x, y, size):
+    """Inline a repo's own mark as a nested <svg>, with ids prefixed so cards never collide."""
+    import re
+    src = (LOGOS / f"{slug}.svg").read_text(encoding="utf-8")
+    vb = re.search(r'viewBox="([^"]+)"', src).group(1)
+    body = src[src.index(">", src.index("<svg")) + 1:src.rindex("</svg>")]
+    body = re.sub(r"<title[^>]*>.*?</title>|<!--.*?-->", "", body, flags=re.S)
+    body = re.sub(r'id="([^"]+)"', lambda m: f'id="{p}L{m[1]}"', body)
+    body = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{p}L{m[1]})", body)
+    # every mark sits on the same tile; marks drawn without their own tile get inset to match
+    box = f'x="{x + .5}" y="{y + .5}" width="{size - 1}" height="{size - 1}" rx="13.5"'
+    inset = 9 if slug in ("nazar", "samvad") else 0
+    m = size - 2 * inset
+    return (f'<rect {box} fill="#0A0A0A"/>'
+            f'<svg x="{x + inset}" y="{y + inset}" width="{m}" height="{m}" viewBox="{vb}">'
+            f'{" ".join(body.split())}</svg><rect {box} stroke="#30363D"/>')
+
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -106,6 +126,9 @@ def card(i, c, p=None, w=440):
     cy = top + r
     lines = "".join(f'<text x="28" y="{132 + k * 22}" font-family="{SANS}" font-size="14" fill="{T2}">{esc(l)}</text>'
                     for k, l in enumerate(c["lines"]))
+    has = (LOGOS / f"{c['slug']}.svg").exists()
+    mark = logo(c["slug"], p, 28, 30, 56) if has else ""
+    tx, ky = (100, 52) if has else (28, 44)
     quote = (f'<text x="{w - 28}" y="196" text-anchor="end" font-family="{MONO}" font-size="13" fill="{GOLD}">'
              f'{esc(c["quote"])}</text>') if c.get("quote") else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="220" viewBox="0 0 {w} 220" fill="none">
@@ -115,8 +138,8 @@ def card(i, c, p=None, w=440):
   <g opacity=".9">{horizon(p, cx, cy, r, 150, 70, top, 9, -2.25 * i)}</g>
 </g>
 <rect x=".5" y=".5" width="{w - 1}" height="219" rx="15.5" stroke="{LINE}"/>
-<text x="28" y="44" font-family="{DEVA}" font-size="13" fill="{T3}">{esc(c["kicker"])}</text>
-<text x="28" y="80" font-family="{SANS}" font-size="24" font-weight="600" letter-spacing="-.6" fill="{T1}">{esc(c["title"])}</text>
+{mark}<text x="{tx}" y="{ky}" font-family="{DEVA}" font-size="13" fill="{T3}">{esc(c["kicker"])}</text>
+<text x="{tx}" y="80" font-family="{SANS}" font-size="24" font-weight="600" letter-spacing="-.6" fill="{T1}">{esc(c["title"])}</text>
 {lines}{quote}
 <text x="28" y="196" font-family="{MONO}" font-size="12" fill="{T3}">{esc(c["stack"])}</text>
 </svg>
